@@ -1,17 +1,19 @@
 /**
- * Algorithm sets are loaded from every JSON file in /algsets. To add OLL or PLL,
- * drop in e.g. algsets/oll.json:
- *   { "slug": "oll", "name": "OLL", "title": "OLL Cases", "order": 2,
+ * Algorithm sets are loaded from every JSON file in /algsets (f2l_cases.json, oll.json, pll.json, ...):
+ *   { "slug": "oll", "name": "OLL", "title": "OLL Cases", "order": 1, "diagram": "oll", "intro": "...",
  *     "groups": [{ "name": "Dot", "intro": "..." }],
- *     "cases": [{ "id": 1, "group": "Dot", "alg": "...", "setup": "...", "image": "assets/oll/01.png" }] }
- * ("core" is accepted as an alias for "cases"; "groups" is optional.)
+ *     "cases": [{ "id": 1, "group": "Dot", "alg": "...", "setup": "...", "image": null }] }
+ * "core" is accepted as an alias for "cases"; "groups" is optional. A case with no image is drawn
+ * from its setup when the set has "diagram": "oll" | "pll".
  */
 export interface AlgCase {
   id: string | number;
   group: string;
   alg: string;
   setup: string;
-  image: string;
+  image: string | null;
+  /** Nickname shown next to the number, e.g. "Sune". */
+  name?: string;
   lookFor?: string;
   note?: string;
   coreMatch?: number | null;
@@ -34,6 +36,9 @@ export interface AlgSet {
   cases: AlgCase[];
   /** F2L only: the recreated original sheet. */
   original: AlgCase[];
+  /** How to draw cases that have no image. */
+  diagram?: 'oll' | 'pll';
+  intro?: string;
 }
 
 interface RawSet {
@@ -45,6 +50,8 @@ interface RawSet {
   cases?: AlgCase[];
   core?: AlgCase[];
   original?: AlgCase[];
+  diagram?: 'oll' | 'pll';
+  intro?: string;
 }
 
 const files = import.meta.glob<RawSet>('../../algsets/*.json', { eager: true, import: 'default' });
@@ -64,6 +71,8 @@ function normalize(path: string, raw: RawSet): AlgSet {
     groups,
     cases,
     original: (raw.original ?? []).map((c) => ({ ...c, group: c.group ?? 'Original Sheet' })),
+    diagram: raw.diagram,
+    intro: raw.intro,
   };
 }
 
@@ -98,7 +107,7 @@ export function assetUrl(path: string): string {
 
 /** Two-cube diagrams (front and back view) are landscape. */
 export function isWideImage(c: AlgCase): boolean {
-  return c.wide ?? /src_(02|05|06|07|10)\.png$/.test(c.image);
+  return c.wide ?? /src_(02|05|06|07|10)\.png$/.test(c.image ?? '');
 }
 
 export const F2L = ALG_SETS.find((s) => s.slug === 'f2l');

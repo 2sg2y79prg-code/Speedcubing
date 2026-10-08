@@ -1,0 +1,175 @@
+{
+ "slug": "pll",
+ "name": "PLL",
+ "title": "PLL Cases",
+ "order": 2,
+ "diagram": "pll",
+ "intro": "All 21 PLLs. Arrows show where each piece goes when you do the algorithm. From 2-look you already know the U, H, Z and A perms, and probably T, J and Y. Learn the rest by group: finish the adjacent swaps (F, R, then the four G perms), then V, Na and Nb.",
+ "groups": [
+  {
+   "name": "Edges only",
+   "intro": "You know these from 2-look PLL. Corners are already solved; only edges cycle."
+  },
+  {
+   "name": "Corners only",
+   "intro": "Edges are solved; corners cycle (A perms) or swap in pairs (E)."
+  },
+  {
+   "name": "Adjacent corner swap",
+   "intro": "Two neighbouring corners swap. Look for headlights (two matching corner stickers on one side)."
+  },
+  {
+   "name": "Diagonal corner swap",
+   "intro": "Two opposite corners swap. No headlights anywhere."
+  }
+ ],
+ "cases": [
+  {
+   "id": "Ua",
+   "group": "Edges only",
+   "alg": "M2 U M U2 M' U M2",
+   "setup": "M2 U' M U2 M' U' M2",
+   "image": null
+  },
+  {
+   "id": "Ub",
+   "group": "Edges only",
+   "alg": "M2 U' M U2 M' U' M2",
+   "setup": "M2 U M U2 M' U M2",
+   "image": null
+  },
+  {
+   "id": "H",
+   "group": "Edges only",
+   "alg": "M2 U M2 U2 M2 U M2",
+   "setup": "M2 U' M2 U2 M2 U' M2",
+   "image": null
+  },
+  {
+   "id": "Z",
+   "group": "Edges only",
+   "alg": "M' U M2 U M2 U M' U2 M2 U'",
+   "setup": "U M2 U2 M U' M2 U' M2 U' M",
+   "image": null
+  },
+  {
+   "id": "Aa",
+   "group": "Corners only",
+   "alg": "x R' U R' D2 R U' R' D2 R2 x'",
+   "setup": "x R2 D2 R U R' D2 R U' R x'",
+   "image": null
+  },
+  {
+   "id": "Ab",
+   "group": "Corners only",
+   "alg": "x R2 D2 R U R' D2 R U' R x'",
+   "setup": "x R' U R' D2 R U' R' D2 R2 x'",
+   "image": null
+  },
+  {
+   "id": "E",
+   "group": "Corners only",
+   "alg": "x' R U' R' D R U R' D' R U R' D R U' R' D' x",
+   "setup": "x' D R U R' D' R U' R' D R U' R' D' R U R' x",
+   "image": null
+  },
+  {
+   "id": "T",
+   "group": "Adjacent corner swap",
+   "alg": "R U R' U' R' F R2 U' R' U' R U R' F'",
+   "setup": "F R U' R' U R U R2 F' R U R U' R'",
+   "image": null
+  },
+  {
+   "id": "Ja",
+   "group": "Adjacent corner swap",
+   "alg": "R' U L' U2 R U' R' U2 R L U'",
+   "setup": "U L' R' U2 R U R' U2 L U' R",
+   "image": null
+  },
+  {
+   "id": "Jb",
+   "group": "Adjacent corner swap",
+   "alg": "R U R' F' R U R' U' R' F R2 U' R' U'",
+   "setup": "U R U R2 F' R U R U' R' F R U' R'",
+   "image": null
+  },
+  {
+   "id": "F",
+   "group": "Adjacent corner swap",
+   "alg": "R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R",
+   "setup": "R' U' R U' R' U R U R2 F' R U R U' R' F U R",
+   "image": null
+  },
+  {
+   "id": "Ra",
+   "group": "Adjacent corner swap",
+   "alg": "R U' R' U' R U R D R' U' R D' R' U2 R' U'",
+   "setup": "U R U2 R D R' U R D' R' U' R' U R U R'",
+   "image": null
+  },
+  {
+   "id": "Rb",
+   "group": "Adjacent corner swap",
+   "alg": "R2 F R U R U' R' F' R U2 R' U2 R U",
+   "setup": "U' R' U2 R U2 R' F R U R' U' R' F' R2",
+   "image": null
+  },
+  {
+   "id": "Ga",
+   "group": "Adjacent corner swap",
+   "alg": "R2 U R' U R' U' R U' R2 U' D R' U R D'",
+   "setup": "D R' U' R D' U R2 U R' U R U' R U' R2",
+   "image": null
+  },
+  {
+   "id": "Gb",
+   "group": "Adjacent corner swap",
+   "alg": "R' U' R U D' R2 U R' U R U' R U' R2 D",
+   "setup": "D' R2 U R' U R' U' R U' R2 D U' R' U R",
+   "image": null
+  },
+  {
+   "id": "Gc",
+   "group": "Adjacent corner swap",
+   "alg": "R2 U' R U' R U R' U R2 U D' R U' R' D",
+   "setup": "D' R U R' D U' R2 U' R U' R' U R' U R2",
+   "image": null
+  },
+  {
+   "id": "Gd",
+   "group": "Adjacent corner swap",
+   "alg": "R U R' U' D R2 U' R U' R' U R' U R2 D'",
+   "setup": "D R2 U' R U' R U R' U R2 D' U R U' R'",
+   "image": null
+  },
+  {
+   "id": "Y",
+   "group": "Diagonal corner swap",
+   "alg": "F R U' R' U' R U R' F' R U R' U' R' F R F'",
+   "setup": "F R' F' R U R U' R' F R U' R' U R U R' F'",
+   "image": null
+  },
+  {
+   "id": "V",
+   "group": "Diagonal corner swap",
+   "alg": "R' U R' d' R' F' R2 U' R' U R' F R F",
+   "setup": "F' R' F' R U' R U R2 F R d R U' R",
+   "image": null
+  },
+  {
+   "id": "Na",
+   "group": "Diagonal corner swap",
+   "alg": "R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'",
+   "setup": "R U R' U2 R U R2 F' R U R U' R' F R U' R' U' R U' R'",
+   "image": null
+  },
+  {
+   "id": "Nb",
+   "group": "Diagonal corner swap",
+   "alg": "R' U R U' R' F' U' F R U R' F R' F' R U' R",
+   "setup": "R' U R' F R F' R U' R' F' U F R U R' U' R",
+   "image": null
+  }
+ ]
+}

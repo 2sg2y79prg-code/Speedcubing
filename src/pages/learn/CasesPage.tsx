@@ -58,6 +58,11 @@ export function CasesPage({ set, focus }: { set: AlgSet; focus: string | null })
         </div>
       </div>
       {set.slug === 'f2l' && <PracticeHowTo />}
+      {set.intro && (
+        <div className="callout small" style={{ maxWidth: 860, color: '#3d3c38' }}>
+          {set.intro}
+        </div>
+      )}
       {groups.map((g) => (
         <section key={g.name}>
           <div className="group-head">

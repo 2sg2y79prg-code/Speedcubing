@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ALG_SETS, CASE_BY_KEY, PRACTICE_BLOCKS, assetUrl, caseKey, caseLabel, isWideImage } from '../../lib/algsets';
+import { ALG_SETS, CASE_BY_KEY, PRACTICE_BLOCKS, caseKey, caseLabel, isWideImage } from '../../lib/algsets';
+import { CaseImage } from '../../components/CaseImage';
 import { invertMove, randomAuf } from '../../lib/alg';
 import { useStore } from '../../lib/store';
 import { fmt, fmtAvg } from '../../lib/format';
@@ -269,10 +270,11 @@ export function CaseDrillPage({ pool: poolParam }: { pool: string | null }) {
 
               {revealed ? (
                 <div className="stack" style={{ alignItems: 'center', gap: 12 }}>
-                  <img className={'drill-img' + (isWideImage(ref.c) ? ' wide' : '')} src={assetUrl(ref.c.image)} alt={`Case ${caseLabel(ref)}`} />
+                  <CaseImage item={ref} className={'drill-img' + (isWideImage(ref.c) ? ' wide' : '')} />
                   <div className="row" style={{ gap: 10 }}>
                     <span className="case-num">
                       {ref.set.name} {caseLabel(ref)}
+                      {ref.c.name && <span className="case-name"> {ref.c.name}</span>}
                     </span>
                     {ref.original && <span className="badge neutral">Original Sheet</span>}
                   </div>

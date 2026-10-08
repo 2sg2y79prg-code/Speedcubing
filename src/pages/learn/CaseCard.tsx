@@ -1,5 +1,6 @@
 import { memo } from 'react';
-import { assetUrl, caseLabel, type CaseRef } from '../../lib/algsets';
+import { caseLabel, type CaseRef } from '../../lib/algsets';
+import { CaseImage } from '../../components/CaseImage';
 import { useStore } from '../../lib/store';
 import { fmtAvg } from '../../lib/format';
 import { navigate } from '../../lib/router';
@@ -25,10 +26,13 @@ export const CaseCard = memo(function CaseCard({ item, wide, flash, children }: 
       className={'card case-card' + (wide ? ' wide' : '') + (flash ? ' flash' : '') + (learned ? ' learned' : '')}
     >
       <div className="case-top">
-        <span className="case-num">{caseLabel(item)}</span>
+        <span className="case-num">
+          {caseLabel(item)}
+          {c.name && <span className="case-name"> {c.name}</span>}
+        </span>
         {learned && <span className="badge">Learned</span>}
       </div>
-      <img className="case-img" src={assetUrl(c.image)} alt={`Case ${caseLabel(item)}`} loading="lazy" />
+      <CaseImage item={item} className="case-img" />
       <div className="alg">{c.alg}</div>
       <div className="kv">
         <span className="k">Setup</span>

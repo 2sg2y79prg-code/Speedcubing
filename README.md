@@ -55,20 +55,19 @@ src/pages/               Timer, Statistics, Leaderboard, Learn/*
 src/charts/              small dependency-free SVG charts
 ```
 
-### Adding OLL / PLL later
+### Algorithm sets (F2L, OLL, PLL, and more)
 
-Drop a JSON file into `algsets/` (e.g. `algsets/oll.json`) and put its images under `public/assets/`:
+Every JSON file in `algsets/` becomes a tab under Learn, an entry in the header's Learn menu, and a set in
+Case Drill (all / per group / unlearned). `f2l_cases.json` uses image files; `oll.json` (57 cases) and
+`pll.json` (21 cases) have `"image": null` and `"diagram": "oll" | "pll"`, so the site draws each diagram
+by applying the setup to a virtual cube (`src/lib/cube.ts`). The picture always matches the algorithm.
 
-```json
-{
-  "slug": "oll", "name": "OLL", "title": "OLL Cases", "order": 2,
-  "groups": [{ "name": "Dot", "intro": "No edges oriented." }],
-  "cases": [{ "id": 1, "group": "Dot", "alg": "R U2 R2 F R F' U2 R' F R F'", "setup": "F R' F' R U2 F R' F' R2 U2 R'", "image": "assets/oll/01.png" }]
-}
-```
+`src/lib/cube.test.ts` checks every algorithm on that virtual cube: setups are exact reverses, every OLL and PLL
+keeps F2L intact, all 57 OLL patterns and 21 PLL permutations are distinct, and no PLL hides an extra
+AUF (so the arrows show only pieces that really move).
 
-It appears automatically as a new tab under Learn, in the Case Drill set picker (all / per group / unlearned), with Learned
-checkboxes and drill stats. `groups` is optional (derived from the cases if missing); `lookFor` is optional.
+To add a set, e.g. COLL, drop in `algsets/coll.json` with `slug`, `name`, `title`, `order`, optional `intro`,
+`groups` and `cases` (`id`, `group`, `alg`, `setup`, `image` or `null` with a `diagram`, optional `name`).
 
 ## Choices I made
 
@@ -91,6 +90,8 @@ checkboxes and drill stats. `groups` is optional (derived from the cases if miss
 - **Progression graph x-axis** is solve order (labelled with dates), so a 200-solve day isn't squashed into one point.
   Extreme outliers are clamped to the chart edge rather than flattening everything.
 - **Histogram** caps at 120 one-second buckets; slower solves fold into the last bar.
+- **OLL/PLL diagrams** are top-down, front at the bottom: OLL shows yellow vs. gray, PLL shows full colours with
+  arrows. Five PLLs (Z, Ja, Jb, Ra, Rb) include their final AUF in the algorithm so the arrows stay clean.
 - **Drill AUF:** the random `U`, `U'` or `U2` is always appended (never none), and the reveal tells you the undoing AUF.
 - **Keyboard shortcuts** only act on the Timer page so `Ctrl+Z` still means undo in text fields elsewhere.
 - **csTimer import:** each csTimer session becomes a new session named `csTimer <name>`; penalties and comments carry over.
