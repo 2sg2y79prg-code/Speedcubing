@@ -27,6 +27,21 @@ relative paths and hash routing, so it works from `username.github.io/repo-name/
 Data is per browser and per domain: solves on `localhost` won't appear on the deployed site. Use **Data → Export JSON**
 on one and **Import JSON** on the other to move them.
 
+## Install it on your phone
+
+The site is an installable web app: once it's deployed, it can sit on your home screen with its own icon,
+open full-screen with no browser bars, and work with no signal.
+
+- **iPhone:** open the site in **Safari** → Share button → **Add to Home Screen**.
+- **Android:** open it in **Chrome** → ⋮ menu → **Install app** (or **Add to Home screen**).
+
+On iPhone the home-screen app keeps its own storage, separate from Safari. To bring solves across,
+use **Data → Export JSON** in Safari, then **Import JSON** in the app.
+
+How it works: `public/manifest.webmanifest` and `public/icons/` describe the app, and the build writes
+`dist/sw.js` (from `pwa/sw-template.js`, see `offlinePlugin` in `vite.config.ts`), a service worker that
+saves every file for offline use and picks up each new deploy the next time the app opens online.
+
 ## Keyboard shortcuts (Timer page)
 
 | Key | Action |
